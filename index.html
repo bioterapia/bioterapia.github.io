@@ -23,7 +23,19 @@
 <script>
   /* El portal vive en Google Apps Script; esta página sólo lo muestra a pantalla completa (sin el cartel de Google). */
   var PORTAL = 'https://script.google.com/macros/s/AKfycbz7K_0bARcZ0Tk1ZiShW8OmJgHkYrT4n1qaHG5pfRGUCCYJnwhy9jQPHNHS_v745UWr/exec';
-  document.getElementById('portal').src = PORTAL + location.search;
+  /* El código del paciente se guarda acá (en bioterapia.github.io): el cuadro de Google no puede guardarlo de forma duradera
+     y Safari/Chrome lo borraban a los pocos días, cerrando la sesión. */
+  var K = 'bio_cod', cod = '';
+  try { cod = localStorage.getItem(K) || ''; } catch (e) {}
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  var qs = location.search;
+  if (cod && !/[?&]t=/.test(qs)) qs += (qs ? '&' : '?') + 't=' + encodeURIComponent(cod);
+  window.addEventListener('message', function (e) {
+    var h = ''; try { h = new URL(e.origin).hostname; } catch (x) {}
+    if (!/(^|\.)googleusercontent\.com$|(^|\.)script\.google\.com$/.test(h)) return;
+    if (e.data && typeof e.data.bioCod === 'string') { try { e.data.bioCod ? localStorage.setItem(K, e.data.bioCod) : localStorage.removeItem(K); } catch (x) {} }
+  });
+  document.getElementById('portal').src = PORTAL + qs;
 </script>
 </body>
 </html>
