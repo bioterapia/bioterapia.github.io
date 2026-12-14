@@ -11,8 +11,9 @@
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="apple-mobile-web-app-title" content="Agenda A&amp;M">
 <style>
-  html,body{margin:0;height:100%;background:#fff;font-family:system-ui,-apple-system,sans-serif}
-  iframe{position:fixed;inset:0;border:0;width:100%;height:100%;display:block}
+  html,body{margin:0;height:100%;background:#fff;font-family:system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  /* width:1px + min-width:100%: el iPhone no agranda el marco más que la pantalla */
+  iframe{position:fixed;inset:0;border:0;width:1px;min-width:100%;height:100%;display:block}
   #ayuda{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;background:#fff;border:1px solid #ddd;border-radius:14px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:14px;color:#333;z-index:2;text-align:center;max-width:92vw}
   #ayuda a{color:#0d9488;font-weight:700}
   #ayuda button{margin-left:8px;border:0;background:none;color:#888;font-size:16px;cursor:pointer}
